@@ -1,0 +1,24 @@
+// empleadosDeleteApi.js
+export async function eliminarUsuario(usuarioId) {
+  try {
+    const response = await fetch(`http://localhost:5264/api/Usuario/deleteUsuarios/${usuarioId}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(`Error ${response.status}: ${error}`);
+    }
+    // Si tu API devuelve un mensaje de confirmación
+    const resultado = await response.text();
+    console.log("Usuario eliminado:", resultado);
+
+    return true; // Devuelve true si se eliminó correctamente
+  } catch (error) {
+    console.error("Error al eliminar usuario:", error.message);
+    return false; // Devuelve false si hubo error
+  }
+}
